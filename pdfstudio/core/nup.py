@@ -129,3 +129,16 @@ def sheets(pages: list[int], per_sheet: int) -> list[list[int]]:
     """Sayfa listesini kâğıtlara böler."""
     per_sheet = max(1, per_sheet)
     return [pages[i:i + per_sheet] for i in range(0, len(pages), per_sheet)]
+
+
+def reverse_sheets(items: list, duplex: bool = False, blank=None) -> list:
+    """Kâğıtları sondan başa dizer (yüzü yukarı çıkan yazıcılarda deste
+    doğru sırada çıkar). Çift taraflı baskıda ön/arka yüzler birlikte
+    kalır; tek sayıda kâğıt varsa sona ``blank`` bir yüz eklenir."""
+    items = list(items)
+    if not duplex:
+        return items[::-1]
+    if len(items) % 2:
+        items.append(blank)
+    pairs = [items[i:i + 2] for i in range(0, len(items), 2)]
+    return [x for pair in reversed(pairs) for x in pair]

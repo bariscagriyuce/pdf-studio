@@ -243,6 +243,17 @@ def run(screenshot: str | None = None, log_path: str | None = None) -> int:
         expect(r.width() > r.height(), "kâğıt yatay çevrilmedi")
     check("kâğıt başına birden çok sayfa yazdır", _nup_print)
 
+    def _print_job_options():
+        from .core import nup, printjob as pj
+        expect(nup.reverse_sheets([1, 2, 3]) == [3, 2, 1], "sondan başa sıra")
+        expect(nup.reverse_sheets([1, 2, 3], True, 0) == [3, 0, 1, 2],
+               "çift taraflı sondan başa sıra")
+        expect(pj.parse_color_choices("ColorModel/Output Mode: *Gray RGB") == ("RGB", "Gray"),
+               "ColorModel seçenekleri okunamadı")
+        expect(pj.merge(["ColorModel", "Gray", "x", "1"], {"ColorModel": "RGB"})
+               == ["x", "1", "ColorModel", "RGB"], "CUPS seçenekleri birleşmedi")
+    check("renkli baskı ve sondan başa sıra", _print_job_options)
+
     def _updater():
         from .core import updater as up
         expect(up.is_newer("v1.10.0", "1.9.3") and not up.is_newer("v1.4", "1.4.0"),

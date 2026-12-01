@@ -9,9 +9,9 @@ import pymupdf
 from PySide6.QtCore import QPointF, QProcess, QRectF, QSettings, QSize, Qt, QTimer
 from PySide6.QtGui import (QAction, QActionGroup, QColor, QGuiApplication, QImage,
                            QPageLayout, QPen,
-                           QKeySequence, QPainter)
-from PySide6.QtPrintSupport import (QPrintDialog, QPrinter, QPrintPreviewDialog,
-                                   QPrintPreviewWidget)
+                           QKeySequence, QPaintEngine, QPainter)
+from PySide6.QtPrintSupport import (QPrintDialog, QPrintEngine, QPrinter,
+                                   QPrintPreviewDialog, QPrintPreviewWidget)
 from PySide6.QtWidgets import (QApplication, QComboBox, QDockWidget, QFileDialog,
                                QInputDialog, QLabel, QMainWindow, QMenu, QMessageBox,
                                QProgressDialog, QSizePolicy, QSpinBox, QTabWidget,
@@ -21,7 +21,7 @@ from ..i18n import N_, _, _n
 from ..core import annots as an
 from ..core import areaprint as ap
 from ..core import nup
-from ..core import exporting, forms as fm, images as im, pageops, security
+from ..core import exporting, forms as fm, images as im, pageops, printjob, security
 from ..core import textedit as te
 from ..core.document import PasswordRequired, PdfDocument
 from ..core.fonts import FontManager
@@ -846,6 +846,40 @@ class MainWindow(QMainWindow):
     def _save_nup_options(self, opts: nup.NupOptions) -> None:
         self.settings_store.setValue("print/nup", json.dumps(opts.to_dict()))
 
+    # Qt'nin CUPS'a iletilecek ek seçenekler için iç özelliği (PPK_CupsOptions)
+    _PPK_CUPS_OPTIONS = QPrintEngine.PrintEnginePropertyKey(0xfe00)
+    _NATIVE_PRINT_DIALOG = sys.platform.startswith(("win", "darwin"))
+
+    def _new_printer(self) -> QPrinter:
+        printer = QPrinter(QPrinter.HighResolution)
+        if not self._NATIVE_PRINT_DIALOG and self.settings_store.value(
+                "print/last_first", True, type=bool):
+            # Yazdır penceresindeki "Ters" kutusu varsayılan olarak işaretli
+            printer.setPageOrder(QPrinter.LastPageFirst)
+        return printer
+
+    def _prepare_job(self, printer: QPrinter) -> bool:
+        """Gerçek baskıdan hemen önce çağrılır. Renk kipini CUPS'a bildirir;
+        kâğıtların uygulamada sondan başa dizilmesi gerekiyorsa True döner."""
+        if printer.outputFormat() != QPrinter.NativeFormat:
+            return False                    # PDF'e yazdırma
+        engine = printer.paintEngine()
+        if engine is not None and engine.type() == QPaintEngine.Picture:
+            return False                    # baskı önizlemesi
+        if self._NATIVE_PRINT_DIALOG:
+            return False                    # sıra/rengi sistem penceresi yönetir
+        reverse = printer.pageOrder() == QPrinter.LastPageFirst
+        self.settings_store.setValue("print/last_first", reverse)
+        try:
+            pe = printer.printEngine()
+            extra = printjob.job_options(printer.printerName(),
+                                         printer.colorMode() == QPrinter.Color, reverse)
+            pe.setProperty(self._PPK_CUPS_OPTIONS,
+                           printjob.merge(pe.property(self._PPK_CUPS_OPTIONS), extra))
+        except Exception:                   # CUPS dışı bir arka uç
+            pass
+        return reverse
+
     def _print_pages(self, printer: QPrinter) -> list[int]:
         total = self.document.page_count
         if printer.printRange() == QPrinter.PageRange:
@@ -880,6 +914,10 @@ class MainWindow(QMainWindow):
         opts = (opts or self._nup_options()).normalized()
         pages = self._print_pages(printer)
         self._apply_paper_orientation(printer, opts.paper)
+        chunks = nup.sheets(pages, opts.per_sheet)
+        if self._prepare_job(printer):
+            chunks = nup.reverse_sheets(chunks, printer.duplex() != QPrinter.DuplexNone,
+                                        blank=[])
         painter = QPainter()
         if not painter.begin(printer):
             return 0
@@ -892,7 +930,7 @@ class MainWindow(QMainWindow):
             grid = nup.cell_rects(vp.width(), vp.height(), opts.rows, opts.cols, gap)
             pen = QPen(Qt.black)
             pen.setWidthF(max(1.0, 0.25 * 72 / 25.4 * to_px))   # 0,25 mm
-            for chunk in nup.sheets(pages, opts.per_sheet):
+            for chunk in chunks:
                 if printed:
                     printer.newPage()
                 printed += 1
@@ -946,7 +984,7 @@ class MainWindow(QMainWindow):
     def file_print(self):
         if not self.document.is_open:
             return
-        printer = QPrinter(QPrinter.HighResolution)
+        printer = self._new_printer()
         printer.setDocName(self.document.display_name)
         opts = self._nup_options()
         sizes = self._print_sizes(printer)
@@ -987,7 +1025,7 @@ class MainWindow(QMainWindow):
         if not self.document.is_open:
             return
         if not isinstance(printer, QPrinter):     # menüden: bool gelir
-            printer = QPrinter(QPrinter.HighResolution)
+            printer = self._new_printer()
             printer.setDocName(self.document.display_name)
         d = QPrintPreviewDialog(printer, self)
         d.setWindowTitle(_("Baskı önizleme"))
@@ -1059,7 +1097,7 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(_("Alan kaydedildi: {path}").format(path=path), 6000)
             return
 
-        printer = QPrinter(QPrinter.HighResolution)
+        printer = self._new_printer()
         w, h = ap.area_size_pt(page, clip)
         printer.setPageOrientation(QPageLayout.Landscape if w > h else QPageLayout.Portrait)
         printer.setDocName(_("{0} — seçili alan").format(self.document.display_name))
@@ -1072,6 +1110,8 @@ class MainWindow(QMainWindow):
 
     def _print_area_render(self, printer: QPrinter, items, opts: dict) -> int:
         """Alanları kâğıda çizer. Basılan kâğıt sayısını döndürür."""
+        if self._prepare_job(printer):
+            items = nup.reverse_sheets(items, printer.duplex() != QPrinter.DuplexNone)
         painter = QPainter()
         if not painter.begin(printer):
             return 0
@@ -1082,7 +1122,13 @@ class MainWindow(QMainWindow):
             vp = painter.viewport()
             paper_w, paper_h = vp.width() / to_px, vp.height() / to_px
             pad = self.AREA_MARK_MARGIN_PT if opts.get("marks") else 0.0
-            for pno, rect in items:
+            for item in items:
+                if item is None:            # çift taraflı baskıda boş arka yüz
+                    if printed:
+                        printer.newPage()
+                    printed += 1
+                    continue
+                pno, rect = item
                 page = self.document.page(pno)
                 clip = ap.clamp_to_page(page, rect)
                 if clip.is_empty:
