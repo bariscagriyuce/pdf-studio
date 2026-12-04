@@ -46,6 +46,20 @@ class Application(QApplication):
         return super().event(ev)
 
 
+def _use_desktop_portal() -> bool:
+    """Paketlenmiş Linux sürümünde dosya penceresini XDG portalından açtırır.
+
+    Portal, masaüstünün kendi penceresini ayrı bir süreçte gösterir; pakette
+    KDE/GNOME eklentisi gerekmez. Portal yoksa Qt kendi penceresine döner.
+    """
+    if not (sys.platform.startswith("linux") and getattr(sys, "frozen", False)):
+        return False
+    if os.environ.get("QT_QPA_PLATFORMTHEME"):
+        return False
+    os.environ["QT_QPA_PLATFORMTHEME"] = "xdgdesktopportal"
+    return True
+
+
 def usage() -> str:
     from .branding import APP_NAME_EN, APP_NAME_TR
     return _("""{tr} ({en}) — ayrıntılı PDF düzenleyici
@@ -97,7 +111,11 @@ def main(argv: list[str] | None = None) -> int:
     from .branding import APP_ID, EXE_NAME, SETTINGS_ORG
     from .ui.mainwindow import APP_NAME, MainWindow
 
+    portal = _use_desktop_portal()
     app = Application(argv)
+    if portal:
+        # Uygulamadan başlatılan programlara (xdg-open vb.) geçmesin
+        del os.environ["QT_QPA_PLATFORMTHEME"]
     # Sayı/tarih biçimi arayüz diliyle tutarlı olsun (2.00 / 2,00)
     QLocale.setDefault(QLocale(i18n.current()))
     # Qt'nin kendi pencereleri (Evet/Hayır, dosya/renk seçici, baskı önizleme)

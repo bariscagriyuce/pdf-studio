@@ -51,6 +51,10 @@ DROP_PATTERNS = [
     "libgdk_pixbuf", "libx265", "libaom", "libSvtAv1Enc", "libjxl",
     "libKF6BreezeIcons", "libheif", "libde265", "librav1e",
     "imageformats/libqicns", "imageformats/libqtga", "imageformats/libqwbmp",
+    # KDE platform teması, sistemdeki KIO işçileri olmadan çalışamaz: paketten
+    # açılan dosya penceresi her klasörü boş gösterir. Yerine XDG portalı
+    # kullanılır (bkz. app.py, _use_desktop_portal).
+    "platformthemes/KDEPlasmaPlatformTheme", "libKF6KIO", "libKF6Bookmarks",
 ]
 
 
