@@ -38,7 +38,7 @@ from .tools import TOOL_LABELS, Tool
 
 from .. import __version__ as APP_VERSION
 
-from ..branding import APP_NAME_EN, APP_NAME_TR, app_name
+from ..branding import APP_NAME_EN, APP_NAME_TR, GITHUB_REPO, app_name
 
 APP_NAME = app_name()
 def percent(value: float) -> str:
@@ -2133,7 +2133,7 @@ class MainWindow(QMainWindow):
     def help_about(self):
         QMessageBox.about(
             self, _("{APP_NAME} hakkında").format(APP_NAME=APP_NAME),
-            _("<h3>{APP_NAME_TR} {APP_VERSION}</h3><p><i>{APP_NAME_EN}</i></p><p>Windows, macOS ve Linux üzerinde çalışan, ayrıntılı PDF düzenleme uygulaması.</p><p>Motor: <b>PyMuPDF (MuPDF)</b> · Arayüz: <b>PySide6 (Qt 6)</b></p><p>PyMuPDF {0}</p>").format(pymupdf.__version__, APP_NAME_TR=APP_NAME_TR, APP_VERSION=APP_VERSION, APP_NAME_EN=APP_NAME_EN))
+            _("<h3>{APP_NAME_TR} {APP_VERSION}</h3><p><i>{APP_NAME_EN}</i></p><p>Windows, macOS ve Linux üzerinde çalışan, ayrıntılı PDF düzenleme uygulaması.</p><p>Motor: <b>PyMuPDF (MuPDF)</b> · Arayüz: <b>PySide6 (Qt 6)</b></p><p>PyMuPDF {0}</p><p>Lisans: <b>GNU AGPL-3.0</b> · Kaynak kodu: <a href=\"https://github.com/{REPO}\">github.com/{REPO}</a></p>").format(pymupdf.__version__, APP_NAME_TR=APP_NAME_TR, APP_VERSION=APP_VERSION, APP_NAME_EN=APP_NAME_EN, REPO=GITHUB_REPO))
 
     def help_shortcuts(self):
         rows = [

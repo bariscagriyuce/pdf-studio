@@ -375,6 +375,16 @@ packaging/                 Installer builds
 
 ## License
 
-The code is free to use. The licenses of the dependencies apply:
-PyMuPDF **AGPL-3.0** (commercial use requires a commercial license from Artifex),
-PySide6 **LGPL-3.0**.
+YUCE PDF EDITOR is distributed under the **GNU AGPL-3.0-or-later**; the full text
+is in [`LICENSE`](LICENSE). Anyone who modifies and distributes the app (even for
+free) must also provide its source code under the same license.
+
+Dependencies and their licenses:
+
+- **PyMuPDF / MuPDF** (Artifex) — AGPL-3.0. This is why the whole app is AGPL;
+  distributing a closed-source version requires a commercial license from Artifex.
+- **PySide6 / Qt 6** — LGPL-3.0.
+- **Python** — PSF license.
+
+The installers include `LICENSE` and [`packaging/LICENSE-notice.txt`](packaging/LICENSE-notice.txt);
+*Help → About* shows the license and a link to this repository.

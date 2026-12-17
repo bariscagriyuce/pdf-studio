@@ -1110,8 +1110,8 @@ MESSAGES = {
         'Não foi possível reiniciar o aplicativo. Feche-o e abra-o novamente.',
     '{APP_NAME} hakkında':
         'Sobre o {APP_NAME}',
-    '<h3>{APP_NAME_TR} {APP_VERSION}</h3><p><i>{APP_NAME_EN}</i></p><p>Windows, macOS ve Linux üzerinde çalışan, ayrıntılı PDF düzenleme uygulaması.</p><p>Motor: <b>PyMuPDF (MuPDF)</b> · Arayüz: <b>PySide6 (Qt 6)</b></p><p>PyMuPDF {0}</p>':
-        '<h3>{APP_NAME_EN} {APP_VERSION}</h3><p><i>{APP_NAME_TR}</i></p><p>Aplicativo completo de edição de PDF para Windows, macOS e Linux.</p><p>Motor: <b>PyMuPDF (MuPDF)</b> · Interface: <b>PySide6 (Qt 6)</b></p><p>PyMuPDF {0}</p>',
+    '<h3>{APP_NAME_TR} {APP_VERSION}</h3><p><i>{APP_NAME_EN}</i></p><p>Windows, macOS ve Linux üzerinde çalışan, ayrıntılı PDF düzenleme uygulaması.</p><p>Motor: <b>PyMuPDF (MuPDF)</b> · Arayüz: <b>PySide6 (Qt 6)</b></p><p>PyMuPDF {0}</p><p>Lisans: <b>GNU AGPL-3.0</b> · Kaynak kodu: <a href="https://github.com/{REPO}">github.com/{REPO}</a></p>':
+        '<h3>{APP_NAME_EN} {APP_VERSION}</h3><p><i>{APP_NAME_TR}</i></p><p>Aplicativo completo de edição de PDF para Windows, macOS e Linux.</p><p>Motor: <b>PyMuPDF (MuPDF)</b> · Interface: <b>PySide6 (Qt 6)</b></p><p>PyMuPDF {0}</p><p>Licença: <b>GNU AGPL-3.0</b> · Código-fonte: <a href="https://github.com/{REPO}">github.com/{REPO}</a></p>',
     'Aç / Kaydet':
         'Abrir / Salvar',
     'Geri al / Yinele':

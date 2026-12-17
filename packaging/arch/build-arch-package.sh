@@ -21,6 +21,7 @@ tar -C "$(dirname "$DIST_DIR")" -cf - "$(basename "$DIST_DIR")" \
 
 cp "$ROOT/pdfstudio/resources/icon.png" "$WORK/pdf-studio.png"
 cp "$ROOT/packaging/LICENSE-notice.txt" "$WORK/LICENSE-notice.txt"
+cp "$ROOT/LICENSE" "$WORK/LICENSE"
 
 cat > "$WORK/pdf-studio.desktop" <<'DESKTOP'
 [Desktop Entry]

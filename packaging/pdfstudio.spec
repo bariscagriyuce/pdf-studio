@@ -70,6 +70,9 @@ a = Analysis(
     datas=[
         (os.path.join(ROOT, "pdfstudio", "resources", "icon.png"), "pdfstudio/resources"),
         (os.path.join(ROOT, "pdfstudio", "resources", "icon.ico"), "pdfstudio/resources"),
+        # AGPL-3.0: lisansın tam metni dağıtılan her paketle birlikte gelmeli
+        (os.path.join(ROOT, "LICENSE"), "."),
+        (os.path.join(ROOT, "packaging", "LICENSE-notice.txt"), "."),
     ],
     hiddenimports=["pymupdf", "PySide6.QtSvg", "PySide6.QtPrintSupport", "PySide6.QtNetwork"],
     hookspath=[], hooksconfig={}, runtime_hooks=[],

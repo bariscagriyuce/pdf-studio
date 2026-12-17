@@ -18,8 +18,8 @@ provides=('pdf-studio')
 conflicts=('pdf-studio')
 # PyInstaller çıktısı zaten paketlenmiş; strip binary'yi bozar
 options=('!strip' '!debug' '!lto' 'emptydirs')
-source=('PDFStudio-dist.tar.zst' 'pdf-studio.desktop' 'pdf-studio.png' 'LICENSE-notice.txt')
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+source=('PDFStudio-dist.tar.zst' 'pdf-studio.desktop' 'pdf-studio.png' 'LICENSE-notice.txt' 'LICENSE')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 package() {
     install -dm755 "$pkgdir/opt/pdf-studio"
@@ -33,6 +33,8 @@ package() {
         "$pkgdir/usr/share/applications/pdf-studio.desktop"
     install -Dm644 "$srcdir/pdf-studio.png" \
         "$pkgdir/usr/share/icons/hicolor/512x512/apps/pdf-studio.png"
-    install -Dm644 "$srcdir/LICENSE-notice.txt" \
+    install -Dm644 "$srcdir/LICENSE" \
         "$pkgdir/usr/share/licenses/pdf-studio/LICENSE"
+    install -Dm644 "$srcdir/LICENSE-notice.txt" \
+        "$pkgdir/usr/share/licenses/pdf-studio/NOTICE"
 }

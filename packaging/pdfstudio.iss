@@ -103,6 +103,7 @@ Type: files;          Name: "{autodesktop}\PDF Studio.lnk"
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\README.md";  DestDir: "{app}"; DestName: "BENIOKU.md"; Flags: ignoreversion
 Source: "LICENSE-notice.txt"; DestDir: "{app}"; DestName: "LISANS.txt"; Flags: ignoreversion
+Source: "..\LICENSE";    DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{cm:AppTitle}";                     Filename: "{app}\{#AppExeName}"

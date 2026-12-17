@@ -1,24 +1,38 @@
 YUCE PDF EDITOR - LISANS VE BILESEN BILGISI
 ============================================
 
-YUCE PDF EDITOR (YUCE PDF Duzenleyici) uygulama kodu serbestce kullanilabilir.
+YUCE PDF EDITOR (YUCE PDF Duzenleyici)
+Copyright (C) 2026 YUCE (github.com/bariscagriyuce)
+
+Bu program ozgur yazilimdir: Free Software Foundation tarafindan yayimlanan
+GNU Affero Genel Kamu Lisansi'nin (AGPL) 3. surumu ya da (tercihinize gore)
+daha sonraki bir surumu kosullari altinda yeniden dagitabilir ve/veya
+degistirebilirsiniz.
+
+Bu program faydali olacagi umuduyla, ancak HICBIR GARANTI OLMADAN; hatta
+SATILABILIRLIK veya BELIRLI BIR AMACA UYGUNLUK zimni garantisi olmaksizin
+dagitilmaktadir. Ayrintilar icin GNU Affero Genel Kamu Lisansi'na bakin.
+Lisansin tam metni uygulamayla birlikte gelen LICENSE dosyasindadir:
+https://www.gnu.org/licenses/agpl-3.0.html
+
+Kaynak kodu:  https://github.com/bariscagriyuce/pdf-studio
 
 Uygulama asagidaki acik kaynak bilesenleri icerir; kendi lisanslari gecerlidir:
 
-1) PyMuPDF / MuPDF  -  GNU AGPL-3.0
-   PDF motoru. Kisisel kullanim ve acik kaynak dagitim icin serbesttir.
-   Uygulamayi kapali kaynak bir urun olarak TICARI dagitmak isterseniz
-   Artifex Software'den ticari lisans almaniz gerekir.
+1) PyMuPDF / MuPDF  -  GNU AGPL-3.0  (Artifex Software, Inc.)
+   PDF motoru. Bu nedenle uygulamanin tamami AGPL-3.0 ile dagitilir:
+   uygulamayi (ucretsiz olsa bile) dagitan herkes kaynak kodunu da ayni
+   lisansla sunmak zorundadir. Kaynagi kapali dagitmak icin Artifex'ten
+   ticari lisans gerekir.
    https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright
 
 2) PySide6 / Qt 6  -  GNU LGPL-3.0
-   Kullanici arayuzu cercevesi.
+   Kullanici arayuzu cercevesi. Qt kutuphaneleri uygulama klasorunde ayri
+   dosyalar olarak bulunur ve degistirilebilir.
    https://www.qt.io/licensing
 
 3) Python  -  PSF Lisansi
    https://docs.python.org/3/license.html
-
-Bu kurulumu tamamlayarak yukaridaki lisans kosullarini kabul etmis olursunuz.
 
 UYARI: Karartma (redaksiyon) islemi uygulanip belge kaydedildiginde silinen
 icerik geri getirilemez. Onemli belgelerin yedegini alin.

@@ -371,6 +371,16 @@ packaging/                 Kurulum dosyası üretimi
 
 ## Lisans
 
-Kod serbestçe kullanılabilir. Bağımlılıkların lisansları geçerlidir:
-PyMuPDF **AGPL-3.0** (ticari kullanım için Artifex'ten ticari lisans gerekir),
-PySide6 **LGPL-3.0**.
+YUCE PDF Düzenleyici **GNU AGPL-3.0-or-later** lisansıyla dağıtılır; tam metin
+[`LICENSE`](LICENSE) dosyasındadır. Uygulamayı (ücretsiz olsa bile) değiştirip
+dağıtan herkes, kaynak kodunu da aynı lisansla sunmak zorundadır.
+
+Bağımlılıklar ve lisansları:
+
+- **PyMuPDF / MuPDF** (Artifex) — AGPL-3.0. Uygulamanın tamamı bu yüzden AGPL'dir;
+  kaynağı kapalı bir sürüm dağıtmak için Artifex'ten ticari lisans gerekir.
+- **PySide6 / Qt 6** — LGPL-3.0.
+- **Python** — PSF lisansı.
+
+Kurulum paketleri `LICENSE` ve [`packaging/LICENSE-notice.txt`](packaging/LICENSE-notice.txt)
+dosyalarını içerir; *Yardım → Hakkında* penceresi lisansı ve bu deponun bağlantısını gösterir.
