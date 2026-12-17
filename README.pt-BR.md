@@ -380,7 +380,6 @@ packaging/                 Geração dos instaladores
   descrição de páginas; não há refluxo de parágrafos como num processador de
   texto. Se você aumentar um bloco, o texto quebra dentro da caixa e o tamanho
   da fonte diminui se necessário, mas os blocos de baixo não descem sozinhos.
-  O Acrobat funciona com a mesma limitação.
 - **O desfazer é baseado em instantâneos** (30 passos por padrão). O uso de
   memória pode crescer com documentos muito grandes; ajuste pelo `limit` em
   `pdfstudio/core/history.py`.

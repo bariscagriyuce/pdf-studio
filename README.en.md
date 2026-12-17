@@ -365,8 +365,7 @@ packaging/                 Installer builds
 - **Text editing is limited by the nature of PDF.** PDF is a page-description
   format; there is no paragraph reflow as in a word processor. If you make a
   block longer, the text wraps inside its box and the font size shrinks if
-  needed, but the blocks below do not move down on their own. Acrobat works
-  under the same constraint.
+  needed, but the blocks below do not move down on their own.
 - **Undo is snapshot-based** (30 steps by default). Memory use can grow with
   very large documents; adjust it with `limit` in `pdfstudio/core/history.py`.
 - **Redaction is a one-way operation**: once applied and the document is saved,

@@ -361,7 +361,7 @@ packaging/                 Kurulum dosyası üretimi
 - **Metin düzenleme akışı PDF'in doğasıyla sınırlıdır.** PDF bir sayfa tanımlama
   biçimidir; kelime işlemci gibi paragraf akışı yoktur. Bir bloğu uzatırsanız
   metin kutu içinde kaydırılır ve gerekirse punto küçültülür, ancak alttaki
-  bloklar kendiliğinden aşağı kaymaz. Acrobat da aynı kısıtla çalışır.
+  bloklar kendiliğinden aşağı kaymaz.
 - **Geri alma tam kopya tabanlıdır** (varsayılan 30 adım). Çok büyük belgelerde
   bellek kullanımı artabilir; `pdfstudio/core/history.py` içindeki `limit`
   değeriyle ayarlanır.
