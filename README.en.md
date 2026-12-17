@@ -4,7 +4,7 @@
 
 *YUCE PDF Düzenleyici*
 
-An **Adobe Acrobat Pro–style** desktop PDF editor for Windows, macOS and Linux. It edits
+A **full-featured** desktop PDF editor for Windows, macOS and Linux. It edits
 the real text in the page content, adds annotations, manages pages, fills forms,
 applies true redaction and encrypts documents.
 

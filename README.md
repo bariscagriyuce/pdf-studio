@@ -4,7 +4,7 @@
 
 *YUCE PDF EDITOR*
 
-Windows, macOS ve Linux üzerinde çalışan, **Adobe Acrobat Pro benzeri** masaüstü PDF
+Windows, macOS ve Linux üzerinde çalışan, **kapsamlı bir** masaüstü PDF
 düzenleyici. Sayfa içeriğindeki gerçek metni düzenler, açıklama ekler, sayfaları
 yönetir, form doldurur, karartma (redaksiyon) uygular ve belgeyi şifreler.
 
