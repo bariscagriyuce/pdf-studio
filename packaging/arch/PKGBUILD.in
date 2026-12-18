@@ -7,7 +7,7 @@ pkgdesc="YUCE PDF Düzenleyici (YUCE PDF EDITOR) — metin düzenleme, açıklam
 arch=('x86_64')
 url="https://github.com/"
 license=('AGPL-3.0-or-later')
-depends=('glibc' 'fontconfig' 'freetype2')
+depends=('glibc' 'fontconfig' 'freetype2' 'libcups')
 optdepends=(
     'tesseract: taranmış belgelerde OCR'
     'tesseract-data-tur: Türkçe OCR dil verisi'

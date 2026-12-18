@@ -55,6 +55,10 @@ DROP_PATTERNS = [
     # açılan dosya penceresi her klasörü boş gösterir. Yerine XDG portalı
     # kullanılır (bkz. app.py, _use_desktop_portal).
     "platformthemes/KDEPlasmaPlatformTheme", "libKF6KIO", "libKF6Bookmarks",
+    # CUPS istemci kütüphanesi sistemdeki CUPS sunucusuyla aynı sürümde olmalı.
+    # Derleme makinesinden gömülen kopya (ör. bozuk 2.4.21) bazı yazıcıları
+    # (Zebra vb.) listeden düşürüyordu; sistemdeki libcups kullanılsın.
+    "libcups.so",
 ]
 
 
